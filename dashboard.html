@@ -15,8 +15,10 @@ h1{font-size:38px;font-weight:700;margin-bottom:8px}
 .sub{color:#666;font-size:17px;margin-bottom:25px}
 .box{background:#f9f9f9;border:1px solid #e5e5e5;padding:20px;border-radius:10px;margin-bottom:14px;text-align:left}
 .box h2{font-size:20px;margin-bottom:6px}
-.box p{color:#666;font-size:16px}
-.btn-black{width:100%;background:#000;color:white;border:none;padding:14px;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer;margin-bottom:20px}
+.box p{color:#666;font-size:16px;margin-bottom:12px}
+.upload-btn{background:#000;color:white;border:none;padding:10px 18px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.preview{margin-top:10px;font-size:14px;color:#0ea5e9;word-break:break-all}
+.preview img{width:100%;border-radius:8px;margin-top:8px}
 footer{margin-top:60px;display:flex;justify-content:center;gap:20px;color:#888;font-size:15px}
 footer a{color:#888;text-decoration:none}
 </style>
@@ -31,20 +33,47 @@ footer a{color:#888;text-decoration:none}
 
 <div class="box">
 <h2>Activity 1</h2>
-<p>Not uploaded yet</p>
+<p id="text1">Not uploaded yet</p>
+<button class="upload-btn" onclick="document.getElementById('file1').click()">Upload Activity 1</button>
+<input type="file" id="file1" hidden onchange="showFile(this,'text1','preview1')">
+<div class="preview" id="preview1"></div>
 </div>
 
 <div class="box">
 <h2>Activity 2</h2>
-<p>Not uploaded yet</p>
+<p id="text2">Not uploaded yet</p>
+<button class="upload-btn" onclick="document.getElementById('file2').click()">Upload Activity 2</button>
+<input type="file" id="file2" hidden onchange="showFile(this,'text2','preview2')">
+<div class="preview" id="preview2"></div>
 </div>
 
 <div class="box">
 <h2>Activity 3</h2>
-<p>Not uploaded yet</p>
+<p id="text3">Not uploaded yet</p>
+<button class="upload-btn" onclick="document.getElementById('file3').click()">Upload Activity 3</button>
+<input type="file" id="file3" hidden onchange="showFile(this,'text3','preview3')">
+<div class="preview" id="preview3"></div>
 </div>
 
 <footer><a href="#">Terms</a><a href="#">Privacy Policy</a></footer>
 </div>
+
+<script>
+function showFile(input, textId, previewId){
+  let file = input.files[0];
+  if(!file) return;
+  document.getElementById(textId).innerText = "Uploaded: " + file.name;
+  let preview = document.getElementById(previewId);
+  if(file.type.startsWith('image/')){
+    let reader = new FileReader();
+    reader.onload = function(e){
+      preview.innerHTML = '<img src="'+e.target.result+'">';
+    }
+    reader.readAsDataURL(file);
+  } else {
+    preview.innerText = "File ready: " + file.name;
+  }
+}
+</script>
 </body>
-  </html>
+</html>
