@@ -29,34 +29,15 @@
 </head>
 <body>
 <div class="top">
-  <div class="logo">🌐 My<span>Site</span></div>
-  <button class="signup-btn" onclick="alert('Sign Up clicked!')">Sign Up</button>
+  <div class="logo">🌐 Group 10<span>IT111</span></div>
+  
 </div>
 <div class="container">
-  <h1>Log in to My Site</h1>
-  <p class="sub">Welcome back! Please log in to continue.</p>
-  <input id="email" type="email" placeholder="Email Address">
-  <button class="btn-black" onclick="loginEmail()">Continue with Email</button>
-  <div class="divider"></div>
-  <button class="btn-white" onclick="loginSocial('Google')"><span class="icon google">G</span> Continue with Google</button>
-  <button class="btn-white" onclick="loginSocial('GitHub')"><span class="icon github">◉</span> Continue with GitHub</button>
-  <button class="btn-white" onclick="loginSocial('ChatGPT')"><span class="icon">🌀</span> Continue with ChatGPT</button>
-  <button class="btn-white" onclick="loginSocial('SAML SSO')"><span class="icon">🔒</span> Continue with SAML SSO</button>
-  <button class="btn-white" onclick="loginSocial('Passkey')"><span class="icon">👥</span> Continue with Passkey</button>
-  <p class="bottom">Don't have an account? <a href="#" onclick="alert('Sign Up clicked!');return false;">Sign Up</a></p>
-  <footer><a href="#">Terms</a><a href="#">Privacy Policy</a></footer>
+  <h1>Group 10 IT111 Site</h1>
+  <p class="sub">Group 10 IT111 Project!</p>
+  <button class="btn-black" onclick="window.location.href='dashboard.html'">Enter Site</button>
+  </div>
 </div>
-<script>
-function loginEmail(){
-  let e = document.getElementById('email').value;
-  if(!e){ alert('Please enter your Email Address!'); return; }
-  alert('Welcome to My Site!');
-  window.location.href = 'dashboard.html';
-}
-function loginSocial(name){
-  alert('Logged in with ' + name + '!');
-  window.location.href = 'dashboard.html';
-}
-</script>
 </body>
 </html>
+ 
